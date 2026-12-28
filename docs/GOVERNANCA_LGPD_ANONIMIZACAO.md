@@ -74,12 +74,11 @@ flowchart LR
 
 ---
 
-## 5. Checklist Antes de Tornar o Repositório Público (Fase 5)
+## 5. Checklist de Publicação Pública (Fase 5)
 
-Este repositório permanece **privado** até a conclusão de dois itens finais:
-
-- [ ] **Reempacotar o `.pbix` no Windows:** seguir [`powerbi/guia_atualizacao_pbix.md`](../powerbi/guia_atualizacao_pbix.md) para gerar `Lagoa-Santa-Anonimizado.pbix` e substituir `Lagoa-Santa-Final.pbix` na Release pública antes de abrir o repositório.
-- [ ] **Auditar anexos documentais da Release `v1.0.0`:** revisar os arquivos `.pdf` e `.docx` anexados quanto a eventuais nomes reais de pacientes ou profissionais em capturas de tela antigas.
+- [x] **Remover `.pbix` bruto e arquivos intermediários da Release `v1.0.0`:** apenas `Etapa7.pdf` (auditado sem nomes reais de pacientes ou médicos nem CPFs) permanece anexado.
+- [x] **Demonstração web interativa segura:** painel publicado sobre cubo JSON agregado anonimizado (`77,6 KB`, zero registros de pacientes, 172 médicos sintéticos).
+- [ ] **Opcional — Reempacotar `Lagoa-Santa-Anonimizado.pbix` no Windows:** seguir [`powerbi/guia_atualizacao_pbix.md`](../powerbi/guia_atualizacao_pbix.md) caso deseje também distribuir o `.pbix` recompilado ou publicar em *Publish to web* futuro.
 
 ---
 

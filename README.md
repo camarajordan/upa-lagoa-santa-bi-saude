@@ -33,23 +33,17 @@ Antes de qualquer publicação interativa via Power BI *Publish to web*, foi rea
   - Documento de governança e texto para carta de apresentação: [`docs/GOVERNANCA_LGPD_ANONIMIZACAO.md`](./docs/GOVERNANCA_LGPD_ANONIMIZACAO.md)
   - Guia para gerar `Lagoa-Santa-Anonimizado.pbix` no Windows: [`powerbi/guia_atualizacao_pbix.md`](./powerbi/guia_atualizacao_pbix.md)
 
-## Entregáveis originais (Release `v1.0.0`)
+## Entregáveis na Release `v1.0.0`
 
-Os binários pesados ficam anexados na **[Release v1.0.0](https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/tag/v1.0.0)** para manter o histórico Git leve:
+Por política de privacidade (LGPD) e curadoria executiva, apenas o **documento executivo final** fica disponível para download público na **[Release v1.0.0](https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/tag/v1.0.0)**:
 
-- `Etapa-2-grupo-20h.docx`
-- `Etapa-5.docx`
-- `Etapa-6.pdf`
-- `Lagoa-Santa-Final.pbix`
-- `Etapa7.pdf`
-- `ETAPA-1-Grupo-20H.docx`
-- `Convite_para_parceria.pdf`
-- `Etapa4.docx`
-- `DBDesignerWeb-ProjetoSaude.txt`
+- `Etapa7.pdf` (documento executivo final, auditado com zero nomes reais de pacientes ou médicos)
+
+Demais entregas intermediárias e o painel Power BI em versão anonimizada podem ser solicitados via WhatsApp `(31) 97160-1204`.
 
 ## Aviso de privacidade
 
-Este repositório nasce **privado** para revisão e auditoria final (LGPD e direitos autorais) antes de qualquer abertura pública.
+O arquivo bruto `Lagoa-Santa-Final.pbix` foi **removido** das Releases do GitHub e permanece apenas em backup privado local. Os dados disponíveis neste repositório (`dados_anonimizados/upa_lagoa_santa_anonimizado.zip`) passaram por anonimização irreversível (ISO/IEC 20889:2018, LGPD Arts. 11 e 12, *k*-anonimato mínimo `k = 5`).
 
 ---
 
