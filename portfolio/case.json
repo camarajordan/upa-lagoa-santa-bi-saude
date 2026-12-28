@@ -120,76 +120,84 @@
   "githubLabel": "Repositório do projeto →",
   "downloads": [
     {
-      "href": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/download/v1.0.0/Etapa-2-grupo-20h.docx",
-      "label": "Etapa 2 — t1_15044467_Etapa 2 grupo 20h.docx",
-      "fileName": "Etapa-2-grupo-20h.docx",
-      "kind": "Entrega da etapa",
-      "size": 58689,
-      "external": true
-    },
-    {
-      "href": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/download/v1.0.0/Etapa-5.docx",
-      "label": "Etapa 5 — t1_15485221_Etapa 5.docx",
-      "fileName": "Etapa-5.docx",
-      "kind": "Entrega da etapa",
-      "size": 1165157,
-      "external": true
-    },
-    {
-      "href": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/download/v1.0.0/Etapa-6.pdf",
-      "label": "Etapa 6 — t1_15588706_Etapa 6.pdf",
-      "fileName": "Etapa-6.pdf",
-      "kind": "Entrega da etapa",
-      "size": 689223,
-      "external": true
-    },
-    {
-      "href": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/download/v1.0.0/Lagoa-Santa-Final.pbix",
-      "label": "Etapa 6 — t1_15588709_Lagoa Santa Final.pbix",
-      "fileName": "Lagoa-Santa-Final.pbix",
-      "kind": "Entrega da etapa",
-      "size": 38901774,
-      "external": true
-    },
-    {
       "href": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/download/v1.0.0/Etapa7.pdf",
-      "label": "Etapa 7 — t1_15733549_Etapa7.pdf",
+      "label": "Etapa 7 — Documento executivo final (Etapa7.pdf)",
       "fileName": "Etapa7.pdf",
-      "kind": "Entrega da etapa",
+      "kind": "Entrega final — Documento executivo",
       "size": 1073278,
       "external": true
     },
     {
-      "href": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/download/v1.0.0/ETAPA-1-Grupo-20H.docx",
+      "href": null,
+      "label": "Etapa 2 — t1_15044467_Etapa 2 grupo 20h.docx",
+      "fileName": "Etapa-2-grupo-20h.docx",
+      "kind": "Entrega da etapa",
+      "size": 58689,
+      "external": true,
+      "requestOnly": true
+    },
+    {
+      "href": null,
+      "label": "Etapa 5 — t1_15485221_Etapa 5.docx",
+      "fileName": "Etapa-5.docx",
+      "kind": "Entrega da etapa",
+      "size": 1165157,
+      "external": true,
+      "requestOnly": true
+    },
+    {
+      "href": null,
+      "label": "Etapa 6 — t1_15588706_Etapa 6.pdf",
+      "fileName": "Etapa-6.pdf",
+      "kind": "Entrega da etapa",
+      "size": 689223,
+      "external": true,
+      "requestOnly": true
+    },
+    {
+      "href": null,
+      "label": "Etapa 6 — Painel Power BI (versão anonimizada sob solicitação)",
+      "fileName": "Lagoa-Santa-Final.pbix",
+      "kind": "Entrega da etapa",
+      "size": 38901774,
+      "external": true,
+      "requestOnly": true
+    },
+    {
+      "href": null,
       "label": "Etapa 1 — t1_14935665_ETAPA 1, Grupo 20H.docx",
       "fileName": "ETAPA-1-Grupo-20H.docx",
       "kind": "Entrega da etapa",
       "size": 43615,
-      "external": true
+      "external": true,
+      "requestOnly": true
     },
     {
-      "href": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/download/v1.0.0/Convite_para_parceria.pdf",
+      "href": null,
       "label": "Etapa 1 — t1_14935666_Convite_para_parceria.pdf",
       "fileName": "Convite_para_parceria.pdf",
       "kind": "Entrega da etapa",
       "size": 104891,
-      "external": true
+      "external": true,
+      "requestOnly": true
     },
     {
-      "href": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/download/v1.0.0/Etapa4.docx",
+      "href": null,
       "label": "Etapa 4 — t1_15292535_Etapa4.docx",
       "fileName": "Etapa4.docx",
       "kind": "Entrega da etapa",
       "size": 543574,
-      "external": true
+      "external": true,
+      "requestOnly": true
     },
     {
-      "href": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/download/v1.0.0/DBDesignerWeb-ProjetoSaude.txt",
+      "href": null,
       "label": "Etapa 4 — t1_15292536_DBDesignerWeb ProjetoSaude.txt",
       "fileName": "DBDesignerWeb-ProjetoSaude.txt",
       "kind": "Entrega da etapa",
       "size": 993,
-      "external": true
+      "external": true,
+      "requestOnly": true
     }
   ]
 }
