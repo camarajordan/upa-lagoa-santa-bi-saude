@@ -1,0 +1,48 @@
+
+dim_classificacao_risco {
+	id_classificacao int pk
+	nivel varchar(20)
+	cor varchar(20)
+	prioridade int
+}
+
+dim_tempo {
+	id_tempo int pk
+	ano integer
+	mes integer
+	semana integer
+	dia integer
+	hora integer
+}
+
+dim_faixa_etaria {
+	id_faixa_etaria int pk
+	descricao varchar(50)
+	idade_min integer
+	idade_max integer
+}
+
+dim_tipo_atendimento {
+	id_tipo_atendimento int pk
+	tipo varchar(50)
+	descricao varchar(100)
+}
+
+dim_nivel_atencao {
+	id_nivel_atencao int pk
+	nivel varchar(50)
+	descricao varchar(100)
+}
+
+fato_atendimentos {
+	id_tipo_atendimento integer >* dim_tipo_atendimento.id_tipo_atendimento
+	id_classificacao integer >* dim_classificacao_risco.id_classificacao
+	id_tempo integer >* dim_tempo.id_tempo
+	id_faixa_etaria integer >* dim_faixa_etaria.id_faixa_etaria
+	id_nivel_atencao integer >* dim_nivel_atencao.id_nivel_atencao
+	tempo_espera_minutos decimal
+	tempo_internacao_horas decimal
+	quantidade_atendimentos integer
+	mortalidade int
+}
+

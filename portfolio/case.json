@@ -1,0 +1,195 @@
+{
+  "id": "eixo3-saude",
+  "archived": false,
+  "caseStudy": true,
+  "plate": "./assets/plates/eixo3-saude.svg",
+  "year": "2025/2",
+  "title": "Saúde — BI Operacional da UPA de Lagoa Santa",
+  "area": "TI em Saúde",
+  "stack": "Power BI, Power Query (M), DAX, Modelagem Dimensional (Star Schema), SharePoint",
+  "status": "Concluído",
+  "equipe": "Projeto acadêmico desenvolvido em equipe; este estudo reúne artefatos coletivos.",
+  "resumo": "Projeto extensionista de Business Intelligence para apoiar a gestão operacional da UPA de Lagoa Santa (Hospital Lindouro Avelar), com modelagem dimensional, ETL em Power Query M e painel Power BI em duas páginas.",
+  "artigo": [
+    {
+      "id": "sec-abertura",
+      "titulo": "1) Por que levar Business Intelligence para a rotina da UPA?",
+      "paragrafos": [
+        "No semestre 2025/2, a disciplina extensionista da PUC Minas nos conectou à Secretaria Municipal de Saúde de Lagoa Santa. No diagnóstico inicial, vimos que os registros operacionais já existiam, mas chegavam em relatórios diários de Excel enviados pelo setor de Informação e Logística, o que dificultava acompanhar filas, picos de demanda e a priorização do Protocolo de Manchester.",
+        "A proposta começou comparando duas unidades (Lagoa Santa e Mariana), mas a entrega final concentrou o ETL e o painel na UPA de Lagoa Santa (Hospital Lindouro Avelar) sobre a base de 2024 (cerca de 81 mil atendimentos). Taxa de ocupação de leitos em tempo real e controle de negativas de internação ficaram fora desta versão."
+      ],
+      "figuras": [
+        {
+          "src": "./assets/eixo3-saude-dashboard-visao-geral.png",
+          "alt": "Captura original da página Visão Geral do painel Power BI da UPA de Lagoa Santa: cartões com 81 Mil atendimentos, 6,72 Mil por mês, 110 por dia e 61 min de espera média; colunas mensais; rosca por especialidade com Clínica Médica em 62,72%; e barras horizontais por classificação de risco em escala logarítmica.",
+          "caption": "Visão geral do painel entregue na Etapa 7 (página Visão Geral), extraída diretamente de Etapa7.pdf (pág. 14)."
+        }
+      ]
+    },
+    {
+      "id": "sec-modelagem",
+      "titulo": "2) Do levantamento de requisitos ao Star Schema de atendimentos",
+      "paragrafos": [
+        "Na entrevista com a gestão local, mapeamos as metas da unidade (7.500 atendimentos por mês e 90% dentro dos prazos do Protocolo de Manchester) e o comportamento da demanda, que tem picos de 200 a 230 atendimentos por dia entre 06h e 09h e entre 18h e 21h.",
+        "No DBDesignerWeb, começamos na Etapa 4 com um esquema enxuto em volta de fato_atendimentos (cinco dimensões). Na Etapa 5, o modelo foi adaptado às colunas reais recebidas da Secretaria, chegando ao Star Schema com f_metricas conectada a d_atendimentos, d_calendario, d_medicos, d_classificacao, d_CID e d_paciente."
+      ],
+      "figurasEsquerda": [
+        {
+          "src": "./assets/eixo3-saude-star-schema.jpg",
+          "alt": "Diagrama Star Schema consolidado na Figura 4 do relatório final, com f_metricas no centro relacionada às dimensões d_classificacao, d_medicos, d_paciente, d_CID, d_calendario e d_atendimentos.",
+          "caption": "Figura 4 do relatório final: modelagem Star Schema adaptada aos dados recebidos de Lagoa Santa."
+        }
+      ],
+      "posEsquerda": [
+        "O primeiro rascunho da Etapa 4 (ao lado) segue preservado na pasta de downloads e na ficha técnica do projeto."
+      ],
+      "lado": {
+        "codigo": {
+          "titulo": "DBDesignerWeb ProjetoSaude.txt (Etapa 4, trecho)",
+          "html": "<span class=\"tok-cmt\">// Schema inicial modelado na Etapa 4</span>\n<span class=\"tok-kw\">dim_classificacao_risco</span> {\n  id_classificacao <span class=\"tok-fn\">int pk</span>\n  nivel <span class=\"tok-fn\">varchar</span>(<span class=\"tok-num\">20</span>)\n  cor <span class=\"tok-fn\">varchar</span>(<span class=\"tok-num\">20</span>)\n  prioridade <span class=\"tok-fn\">int</span>\n}\n\n<span class=\"tok-kw\">dim_tempo</span> {\n  id_tempo <span class=\"tok-fn\">int pk</span>\n  ano <span class=\"tok-fn\">integer</span>\n  mes <span class=\"tok-fn\">integer</span>\n  semana <span class=\"tok-fn\">integer</span>\n  dia <span class=\"tok-fn\">integer</span>\n  hora <span class=\"tok-fn\">integer</span>\n}\n\n<span class=\"tok-kw\">fato_atendimentos</span> {\n  id_tipo_atendimento <span class=\"tok-fn\">integer</span> &gt;* dim_tipo_atendimento.id_tipo_atendimento\n  id_classificacao <span class=\"tok-fn\">integer</span> &gt;* dim_classificacao_risco.id_classificacao\n  id_tempo <span class=\"tok-fn\">integer</span> &gt;* dim_tempo.id_tempo\n  id_faixa_etaria <span class=\"tok-fn\">integer</span> &gt;* dim_faixa_etaria.id_faixa_etaria\n  id_nivel_atencao <span class=\"tok-fn\">integer</span> &gt;* dim_nivel_atencao.id_nivel_atencao\n  tempo_espera_minutos <span class=\"tok-fn\">decimal</span>\n  tempo_internacao_horas <span class=\"tok-fn\">decimal</span>\n  quantidade_atendimentos <span class=\"tok-fn\">integer</span>\n  mortalidade <span class=\"tok-fn\">int</span>\n}",
+          "caption": "Trecho fiel de t1_15292536_DBDesignerWeb ProjetoSaude.txt, entregue na Etapa 4."
+        }
+      }
+    },
+    {
+      "id": "sec-etl",
+      "titulo": "3) ETL em Power Query M: do SharePoint ao grão de diagnóstico",
+      "paragrafos": [
+        "As planilhas .xlsx de atendimento ficavam em uma pasta compartilhada no SharePoint da equipe. Para não consolidar arquivos na mão, escrevemos o fluxo de extração e transformação em linguagem M direto no Power Query:"
+      ],
+      "bullets": [
+        "Extração: conexão via SharePoint.Files, filtro na pasta f_atendimentos e combinação das abas \"Planilha\" com Table.Combine.",
+        "Datas e limpeza: substituição de \".\" por \"/\" nos seis campos de data e remoção de espaços e caracteres ocultos com Text.Trim e Text.Clean.",
+        "CID e Manchester: expansão de múltiplos códigos CID na mesma célula em linhas separadas e divisão de CID e Protocolo Manchester em código e descrição.",
+        "Privacidade: exclusão de colunas desnecessárias ou sensíveis (como nome do paciente e dados de transporte) antes do carregamento."
+      ],
+      "lado": {
+        "codigo": {
+          "titulo": "Power Query M (seção 8.3 de Etapa 6/7)",
+          "html": "<span class=\"tok-kw\">let</span>\n  SiteURL = <span class=\"tok-str\">\"https://sgapucminasbr.sharepoint.com/sites/team_sga_2419_2025_2_8562101\"</span>,\n  Fonte = <span class=\"tok-fn\">SharePoint.Files</span>(SiteURL, [ApiVersion = <span class=\"tok-num\">15</span>]),\n  CaminhoPasta = <span class=\"tok-fn\">Table.SelectRows</span>(\n    Fonte,\n    <span class=\"tok-kw\">each</span> <span class=\"tok-fn\">Text.Contains</span>([Folder Path], <span class=\"tok-str\">\"f_atendimentos\"</span>)\n  ),\n  SomenteExcel = <span class=\"tok-fn\">Table.SelectRows</span>(CaminhoPasta, <span class=\"tok-kw\">each</span> <span class=\"tok-fn\">Text.EndsWith</span>([Name], <span class=\"tok-str\">\".xlsx\"</span>)),\n\n  <span class=\"tok-cmt\">// Padronização de datas e expansão de múltiplos CIDs</span>\n  #<span class=\"tok-str\">\"Valor Substituído\"</span> = <span class=\"tok-fn\">Table.ReplaceValue</span>(\n    CombinaTudo, <span class=\"tok-str\">\".\"</span>, <span class=\"tok-str\">\"/\"</span>, Replacer.ReplaceText,\n    {<span class=\"tok-str\">\"Data Senha\"</span>, <span class=\"tok-str\">\"Data Triagem\"</span>, <span class=\"tok-str\">\"Data.Nasc.\"</span>, <span class=\"tok-str\">\"Data Recepcao\"</span>, <span class=\"tok-str\">\"DataMedico\"</span>, <span class=\"tok-str\">\"Data Alta\"</span>}\n  ),\n  #<span class=\"tok-str\">\"CID Expandido\"</span> = <span class=\"tok-fn\">Table.ExpandListColumn</span>(\n    <span class=\"tok-fn\">Table.TransformColumns</span>(\n      #<span class=\"tok-str\">\"Valor Substituído\"</span>,\n      {<span class=\"tok-str\">\"CID\"</span>, <span class=\"tok-kw\">each if</span> _ <span class=\"tok-kw\">is text then</span>\n        <span class=\"tok-fn\">Text.Split</span>(<span class=\"tok-fn\">Text.Replace</span>(<span class=\"tok-fn\">Text.Replace</span>(_, <span class=\"tok-str\">\"#(lf)\"</span>, <span class=\"tok-str\">\";\"</span>), <span class=\"tok-str\">\"#(cr)\"</span>, <span class=\"tok-str\">\";\"</span>), <span class=\"tok-str\">\";\"</span>)\n        <span class=\"tok-kw\">else</span> {}, <span class=\"tok-kw\">type list</span>}\n    ), <span class=\"tok-str\">\"CID\"</span>\n  ),\n  #<span class=\"tok-str\">\"Dividir Protocolo\"</span> = <span class=\"tok-fn\">Table.SplitColumn</span>(\n    #<span class=\"tok-str\">\"Dividir CID\"</span>, <span class=\"tok-str\">\"Protocolo Manchester\"</span>,\n    <span class=\"tok-fn\">Splitter.SplitTextByEachDelimiter</span>({<span class=\"tok-str\">\" - \"</span>}, QuoteStyle.Csv, <span class=\"tok-kw\">false</span>),\n    {<span class=\"tok-str\">\"Protocolo Manchester\"</span>, <span class=\"tok-str\">\"Descricao Prot. Manchester\"</span>}\n  )",
+          "caption": "Trechos transcritos da seção 8.3 de Etapa 6.pdf e Etapa7.pdf: leitura no SharePoint, ajuste de datas e separação de CID e Protocolo de Manchester."
+        }
+      }
+    },
+    {
+      "id": "sec-painel",
+      "titulo": "4) Duas páginas no Power BI: volume, Manchester e dispersão de espera",
+      "paragrafos": [
+        "O arquivo Lagoa Santa Final.pbix (1280 x 720) usa o tema SantaCasa_Distinct_Green, cores do Protocolo de Manchester, navegação lateral, três filtros dropdown (Class. de Risco, Especialidade e Médico), seletor de período e botão Limpar Filtros."
+      ],
+      "bullets": [
+        "Visão Geral: cartões de 81 mil atendimentos, 6,72 mil/mês, 110/dia e 61 min de espera média; colunas mensais com pico em março (7.714) e vale em julho (5.418); rosca por especialidade com Clínica Médica em 62,72%; e barras horizontais em escala logarítmica para exibir 113 emergências ao lado de 52.338 casos pouco urgentes.",
+        "Média Tempo: linha mensal mostrando queda de 87 min em janeiro para 49 min em outubro; barras por classificação confirmando a priorização (14 min em Muito Urgente e 17 min em Emergência contra 70 min em Pouco Urgente e 106 min em Não Urgente); e dispersão em dupla escala logarítmica para localizar outliers por médico e especialidade.",
+        "Medidas e perfilamento DAX: os visuais consomem a tabela #Medidas, apoiada por consultas na DAX Query View para inspecionar nulos, média, mediana, desvio padrão e quartis de tempo de espera e de atendimento."
+      ],
+      "lado": {
+        "codigo": {
+          "titulo": "DAXQueries/Query 7.dax e Query 6.dax (PBIX)",
+          "html": "<span class=\"tok-cmt\">// Query 7.dax — definição da medida principal</span>\n<span class=\"tok-kw\">DEFINE</span>\n  <span class=\"tok-kw\">MEASURE</span> <span class=\"tok-str\">'#Medidas'</span>[Média de Tempo de Espera (mm)] =\n    <span class=\"tok-fn\">AVERAGE</span>(f_metricas[TEMPO DE ESPERA (mm)])\n\n<span class=\"tok-kw\">EVALUATE</span>\n  <span class=\"tok-fn\">SUMMARIZECOLUMNS</span>(\n    <span class=\"tok-str\">\"Média de Tempo de Espera (mm)\"</span>, [Média de Tempo de Espera (mm)]\n  )\n\n<span class=\"tok-cmt\">// Query 6.dax — resumo estatístico (trecho)</span>\n<span class=\"tok-kw\">EVALUATE</span>\n  <span class=\"tok-fn\">ROW</span>(\n    <span class=\"tok-str\">\"Count\"</span>, <span class=\"tok-fn\">COUNT</span>(<span class=\"tok-str\">'f_metricas'</span>[TEMPO DE ESPERA (mm)]),\n    <span class=\"tok-str\">\"Null Count\"</span>, <span class=\"tok-fn\">COUNTROWS</span>(<span class=\"tok-str\">'f_metricas'</span>) - <span class=\"tok-fn\">COUNT</span>(<span class=\"tok-str\">'f_metricas'</span>[TEMPO DE ESPERA (mm)]),\n    <span class=\"tok-str\">\"Median\"</span>, <span class=\"tok-fn\">MEDIAN</span>(<span class=\"tok-str\">'f_metricas'</span>[TEMPO DE ESPERA (mm)]),\n    <span class=\"tok-str\">\"Mean\"</span>, <span class=\"tok-fn\">AVERAGE</span>(<span class=\"tok-str\">'f_metricas'</span>[TEMPO DE ESPERA (mm)]),\n    <span class=\"tok-str\">\"StdDev\"</span>, <span class=\"tok-fn\">STDEV.P</span>(<span class=\"tok-str\">'f_metricas'</span>[TEMPO DE ESPERA (mm)]),\n    <span class=\"tok-str\">\"P25\"</span>, <span class=\"tok-fn\">PERCENTILE.INC</span>(<span class=\"tok-str\">'f_metricas'</span>[TEMPO DE ESPERA (mm)], <span class=\"tok-num\">0.25</span>),\n    <span class=\"tok-str\">\"P75\"</span>, <span class=\"tok-fn\">PERCENTILE.INC</span>(<span class=\"tok-str\">'f_metricas'</span>[TEMPO DE ESPERA (mm)], <span class=\"tok-num\">0.75</span>)\n  )",
+          "caption": "Consultas DAX extraídas diretamente de Lagoa Santa Final.pbix (pasta DAXQueries/)."
+        }
+      },
+      "posFiguras": [
+        {
+          "src": "./assets/eixo3-saude-dashboard-media-tempo.png",
+          "alt": "Captura original da página Média Tempo do painel Power BI da UPA de Lagoa Santa: linha mensal de espera de 87 min em janeiro a 49 min em outubro, gráfico de dispersão por médico e especialidade em dupla escala logarítmica e barras de tempo médio por classificação de risco.",
+          "caption": "Página 2 do painel entregue (Média Tempo), extraída de Etapa7.pdf (pág. 14): note as linhas de referência em 60 min e 469 atendimentos na dispersão logarítmica."
+        }
+      ]
+    },
+    {
+      "id": "sec-proximos-passos",
+      "titulo": "5) Próximos passos",
+      "paragrafos": [
+        "A entrega original de 2025/2 está preservada aqui como foi construída. A partir do levantamento feito com a gestão de Lagoa Santa, a evolução natural do projeto envolve:"
+      ],
+      "bullets": [
+        "Integrar taxa de ocupação de leitos e negativas de internação com dados de SUSFÁCIL e SISREG.",
+        "Evoluir das planilhas no SharePoint para uma base estruturada (conector PostgreSQL previsto na arquitetura) com atualização agendada e perfis de acesso no Power BI Service / Microsoft Fabric.",
+        "Expandir a visão comparativa para outras unidades e acompanhar continuamente a meta de 90% dos atendimentos dentro dos prazos do Protocolo de Manchester."
+      ]
+    }
+  ],
+  "embedPowerBI": {
+    "titulo": "Painel interativo (Power BI) — espaço reservado",
+    "url": null,
+    "nota": "Espaço reservado para o futuro embed sob demanda via Publish to web (Microsoft 365 E5 Developer) com base anonimizada/sintética. O arquivo original Lagoa Santa Final.pbix segue disponível na seção de downloads abaixo."
+  },
+  "github": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude",
+  "demo": null,
+  "githubLabel": "Repositório do projeto →",
+  "downloads": [
+    {
+      "href": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/download/v1.0.0/Etapa-2-grupo-20h.docx",
+      "label": "Etapa 2 — t1_15044467_Etapa 2 grupo 20h.docx",
+      "fileName": "Etapa-2-grupo-20h.docx",
+      "kind": "Entrega da etapa",
+      "size": 58689,
+      "external": true
+    },
+    {
+      "href": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/download/v1.0.0/Etapa-5.docx",
+      "label": "Etapa 5 — t1_15485221_Etapa 5.docx",
+      "fileName": "Etapa-5.docx",
+      "kind": "Entrega da etapa",
+      "size": 1165157,
+      "external": true
+    },
+    {
+      "href": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/download/v1.0.0/Etapa-6.pdf",
+      "label": "Etapa 6 — t1_15588706_Etapa 6.pdf",
+      "fileName": "Etapa-6.pdf",
+      "kind": "Entrega da etapa",
+      "size": 689223,
+      "external": true
+    },
+    {
+      "href": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/download/v1.0.0/Lagoa-Santa-Final.pbix",
+      "label": "Etapa 6 — t1_15588709_Lagoa Santa Final.pbix",
+      "fileName": "Lagoa-Santa-Final.pbix",
+      "kind": "Entrega da etapa",
+      "size": 38901774,
+      "external": true
+    },
+    {
+      "href": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/download/v1.0.0/Etapa7.pdf",
+      "label": "Etapa 7 — t1_15733549_Etapa7.pdf",
+      "fileName": "Etapa7.pdf",
+      "kind": "Entrega da etapa",
+      "size": 1073278,
+      "external": true
+    },
+    {
+      "href": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/download/v1.0.0/ETAPA-1-Grupo-20H.docx",
+      "label": "Etapa 1 — t1_14935665_ETAPA 1, Grupo 20H.docx",
+      "fileName": "ETAPA-1-Grupo-20H.docx",
+      "kind": "Entrega da etapa",
+      "size": 43615,
+      "external": true
+    },
+    {
+      "href": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/download/v1.0.0/Convite_para_parceria.pdf",
+      "label": "Etapa 1 — t1_14935666_Convite_para_parceria.pdf",
+      "fileName": "Convite_para_parceria.pdf",
+      "kind": "Entrega da etapa",
+      "size": 104891,
+      "external": true
+    },
+    {
+      "href": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/download/v1.0.0/Etapa4.docx",
+      "label": "Etapa 4 — t1_15292535_Etapa4.docx",
+      "fileName": "Etapa4.docx",
+      "kind": "Entrega da etapa",
+      "size": 543574,
+      "external": true
+    },
+    {
+      "href": "https://github.com/camarajordan/upa-lagoa-santa-bi-saude/releases/download/v1.0.0/DBDesignerWeb-ProjetoSaude.txt",
+      "label": "Etapa 4 — t1_15292536_DBDesignerWeb ProjetoSaude.txt",
+      "fileName": "DBDesignerWeb-ProjetoSaude.txt",
+      "kind": "Entrega da etapa",
+      "size": 993,
+      "external": true
+    }
+  ]
+}
