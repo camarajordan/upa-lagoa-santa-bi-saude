@@ -13,9 +13,25 @@ Projeto extensionista de Business Intelligence para apoiar a gestão operacional
 ## Estrutura do repositório
 
 - `src/`: scripts SQL/notebooks/esquemas leves para leitura rápida.
-- `docs/`: documentação técnica e notas de auditoria dos artefatos entregues.
+- `scripts/`: pipeline reprodutível de anonimização irreversível (`anonymize_upa.py`).
+- `dados_anonimizados/`: pacote compactado com os 7 CSVs anonimizados (`upa_lagoa_santa_anonimizado.zip`).
+- `powerbi/`: scripts Power Query M e guia de atualização do `.pbix` no Windows (`guia_atualizacao_pbix.md`).
+- `docs/`: documentação técnica, governança LGPD/ISO 20889 e relatório automático de validação.
 - `portfolio/`: contrato de sincronização automática com o portfólio `camarajordan.dev` (`case.json`, `plate.svg` e `assets/`).
 - `.github/workflows/notify-portfolio.yml`: dispara atualização automática no `camarajordan-dev` sempre que `portfolio/**` muda na `main`.
+
+## Governança, LGPD e Anonimização (ISO/IEC 20889:2018)
+
+Antes de qualquer publicação interativa via Power BI *Publish to web*, foi realizada a desidentificação irreversível da base em memória (`RAM`), preservando intacto o arquivo original privado:
+
+- **Normas e referências:** ISO/IEC 20889:2018, ISO/IEC 27701:2019, LGPD (Lei nº 13.709/2018, Arts. 5º, 6º, 11 e 12), Sigilo Profissional (CFM Res. 2.217/2018 e 1.821/2007), NIST SP 800-188 e HIPAA Safe Harbor (45 CFR § 164.514(b)(2)).
+- **Resultado validado:** **24/24 verificações aprovadas**, **0,00% de deriva nos KPIs**, **0 vazamentos de PII** e *k*-anonimato final `min_k = 5` (100,00% dos registros com `k >= 5`).
+- **Artefatos principais:**
+  - Script reprodutível: [`scripts/anonymize_upa.py`](./scripts/anonymize_upa.py)
+  - Pacote anonimizado: [`dados_anonimizados/upa_lagoa_santa_anonimizado.zip`](./dados_anonimizados/upa_lagoa_santa_anonimizado.zip)
+  - Relatório automático de validação: [`docs/RELATORIO_VALIDACAO_ANONIMIZACAO.md`](./docs/RELATORIO_VALIDACAO_ANONIMIZACAO.md)
+  - Documento de governança e texto para carta de apresentação: [`docs/GOVERNANCA_LGPD_ANONIMIZACAO.md`](./docs/GOVERNANCA_LGPD_ANONIMIZACAO.md)
+  - Guia para gerar `Lagoa-Santa-Anonimizado.pbix` no Windows: [`powerbi/guia_atualizacao_pbix.md`](./powerbi/guia_atualizacao_pbix.md)
 
 ## Entregáveis originais (Release `v1.0.0`)
 

@@ -1,7 +1,5 @@
-.DS_Store
-.env
+dados_anonimizados/*.csv
 __pycache__/
-*.pyc
-*.pyo
-*.csv
-config.yaml
+.venv*/
+*.pbix
+.DS_Store
